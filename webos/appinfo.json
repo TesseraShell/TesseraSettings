@@ -1,0 +1,27 @@
+{
+    "id": "com.palm.app.settings",
+    "version": "4.0.1",
+    "vendor": "Palm",
+    "type": "flutter",
+    "main": "/usr/palm/applications/com.palm.app.settings/",
+    "title": "Settings",
+    "icon": "icon.png",
+    "largeIcon": "icon.png",
+    "iconColor": "#0072c6",
+    "transparent": true,
+    "defaultWindowType": "overlay",
+    "handlesRelaunch": false,
+    "supportQuickStart": true,
+    "visible": false,
+    "lockable": false,
+    "noSplashOnLaunch": true,
+    "spinnerOnLaunch": false,
+    "disableBackHistoryAPI": true,
+    "nativeLifeCycleInterfaceVersion": 2,
+    "handleScreenRemoteKey": true,
+    "trustLevel": "trusted",
+    "uiRevision": 2,
+    "requiredPermissions": [
+        "all"
+    ]
+}

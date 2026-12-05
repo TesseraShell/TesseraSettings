@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check shell scripts
+        run: |
+          sh -n install.sh webos/apply.sh
+          bash -n install.sh webos/apply.sh
+
+      - name: Setup Flutter 3.22.2 and armv7 gen_snapshot
+        run: ./scripts/setup.sh
+
+      - name: Analyze and test
+        run: |
+          ./sdk/bin/flutter analyze
+          ./sdk/bin/flutter test
+
+      - name: Build and verify webOS 25 armv7 snapshot
+        run: ./scripts/build.sh

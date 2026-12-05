@@ -1,0 +1,10 @@
+.dart_tool/
+.packages
+build/
+dist/
+sdk/
+tools/
+.DS_Store
+*.log
+pubspec.lock
+pubspec_overrides.yaml

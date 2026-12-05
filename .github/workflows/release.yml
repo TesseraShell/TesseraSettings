@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set release tag
+        id: version
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "tag=${{ inputs.version }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Flutter 3.22.2 and armv7 gen_snapshot
+        run: ./scripts/setup.sh
+
+      - name: Analyze and test
+        run: |
+          ./sdk/bin/flutter analyze
+          ./sdk/bin/flutter test
+
+      - name: Build and package release archive
+        run: |
+          ./scripts/build.sh
+          TAG="${{ steps.version.outputs.tag }}"
+          ARCHIVE="tessera-settings-webos25-${TAG}.tar.gz"
+          mkdir -p release
+          tar -C dist -czf "release/${ARCHIVE}" .
+          (cd release && sha256sum "${ARCHIVE}" > SHA256SUMS)
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          files: |
+            release/tessera-settings-webos25-${{ steps.version.outputs.tag }}.tar.gz
+            release/SHA256SUMS
